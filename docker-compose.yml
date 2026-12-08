@@ -1,0 +1,75 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=<nhap pass vao day>
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - xpack.security.authc.api_key.enabled=true
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    ports:
+      - "9200:9200"
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    restart: unless-stopped
+    networks:
+      - socnet
+
+  setup:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    depends_on:
+      - elasticsearch
+    restart: "no"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - |
+        until curl -s -u elastic:@123qwe http://elasticsearch:9200/_cluster/health | grep -qE '"status":"(green|yellow)"'; do sleep 3; done
+        curl -s -X POST -u elastic:@123qwe -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/kibana_system/_password -d '{"password":"@123qwe"}'
+        curl -s -X POST -u elastic:@123qwe -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/admin -d '{"password":"@123qwe","roles":["superuser"]}'
+        echo "SETUP XONG"
+    networks:
+      - socnet
+
+  fleet-server:
+    image: docker.elastic.co/beats/elastic-agent:8.15.3
+    container_name: fleet-server
+    user: root
+    depends_on:
+      - elasticsearch
+    environment:
+      - FLEET_SERVER_ENABLE=1
+      - FLEET_SERVER_ELASTICSEARCH_HOST=http://elasticsearch:9200
+      - FLEET_SERVER_SERVICE_TOKEN=<AAEAAWVsY......dien token vao day>
+      - FLEET_SERVER_POLICY_ID=fleet-server-policy
+      - FLEET_SERVER_HOST=0.0.0.0
+    ports:
+      - "0.0.0.0:8220:8220"
+    restart: unless-stopped
+    networks:
+      - socnet
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.15.3
+    container_name: kibana
+    depends_on:
+      - setup
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_PASSWORD=<pass nhap vao day>
+      - XPACK_SECURITY_ENCRYPTIONKEY=aaaaaaaaaaaaaaa
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=bbbbbbbbbbbb
+      - XPACK_REPORTING_ENCRYPTIONKEY=ccccccccccccccc
+    ports:
+      - "5601:5601"
+    restart: unless-stopped
+    networks:
+      - socnet
+
+volumes:
+  esdata:
+
+networks:
+  socnet:
