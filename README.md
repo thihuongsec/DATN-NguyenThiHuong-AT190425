@@ -13,5 +13,12 @@ Mã nguồn của đồ án "NGHIÊN CỨU TÍCH HỢP AI VÀO HỆ THỐNG SIEM
 * win_office_recipe.yaml
 * win_user_sim.py
 ## 5. Mã chương trình python, luồng yêu cầu nhập APIkey tương ứng để gọi model
+* label_log_apikey.py
+* label_log_common.py
+* label_log_policy_api.py
 ## 6. Cấu hình file docker
 * docker-compose.yml
+## 7. Mã chương trình python, luồng yêu cầu model chạy local 
+* label_log_local.py
+* label_log_common.py
+* label_log_policy_local.py
