@@ -1,0 +1,9 @@
+title: "Ubuntu Web Maintenance Tasks"
+name: ubuntu_web_benign_tasks
+description: "Kịch bản Goose tự động bảo trì Web Server bình thường"
+instructions: |
+	Hãy thực hiện các thao tác quản trị hệ thống sau:
+	1. Kiểm tra dung lượng ổ đĩa: df -h
+	2. Tạo/Cập nhật tệp nhật ký bảo trì: echo "Bảo trì định kỳ: $(date)" >> /var/log/nginx/maintenance.log
+	3. Gửi 3 yêu cầu HTTP hợp lệ tới dịch vụ local: curl -I http://127.0.0.1/
+

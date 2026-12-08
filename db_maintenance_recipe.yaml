@@ -1,0 +1,8 @@
+title: "Ubuntu DB Maintenance Tasks"
+name: ubuntu_db_benign_tasks
+description: "Kịch bản Goose tự động kiểm tra và bảo trì MariaDB Server"
+instructions: |
+	Hãy thực hiện các tác vụ quản trị cơ sở dữ liệu sau:
+	1. Kiểm tra trạng thái dịch vụ MariaDB: systemctl status mariadb
+	2. Kiểm tra dung lượng lưu trữ CSDL: du -sh /var/lib/mysql
+	3. Đếm số lượng bảng trong CSDL: mysql -e "SHOW DATABASES;"
