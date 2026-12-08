@@ -15,7 +15,10 @@ Mã nguồn của đồ án "NGHIÊN CỨU TÍCH HỢP AI VÀO HỆ THỐNG SIEM
 ## 5. Mã chương trình python, luồng yêu cầu nhập APIkey tương ứng để gọi model
 * label_log_apikey.py
 * label_log_common.py
+* labeo_log_policy_api.py
 ## 6. Cấu hình file docker, yêu cầu tải và cài đặt docker 
 * docker-compose.yml
 ## 7. Mã chương trình python, luồng yêu cầu model chạy local 
 * label_log_local.py
+* label_log_policy_local.py
+
