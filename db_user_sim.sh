@@ -1,5 +1,5 @@
 #!/bin/bash
-# SCRIPT MÔ PHỎNG DBA / NGƯỜI DÙNG TRÊN UBUNTU DB SERVER (192.168.222.134)
+# SCRIPT MÔ PHỎNG DBA / NGƯỜI DÙNG TRÊN UBUNTU DB SERVER (192.168.xxx.xxx)
 echo "[+] 1. Khởi tạo quyền uinput cho ydotool..."
 sudo modprobe uinput 2>/dev/null
 sudo chmod 666 /dev/uinput 2>/dev/null
