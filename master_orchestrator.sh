@@ -1,8 +1,8 @@
 #!/bin/bash
-WEB_IP="192.168.222.131"
-DB_IP="192.168.222.134"
-WIN_IP="192.168.222.130"
-KALI_IP="192.168.222.128"
+WEB_IP="192.168.xxx.xxx"
+DB_IP="192.168.xxx.xxx"
+WIN_IP="192.168.xxx.xxx"
+KALI_IP="192.168.xxx.xxx"
 COOKIE_JAR="/tmp/dvwa_cookies.txt"
 
 echo "======================================================================"
