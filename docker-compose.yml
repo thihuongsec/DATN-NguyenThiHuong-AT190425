@@ -25,9 +25,9 @@ services:
     entrypoint: ["/bin/bash", "-c"]
     command:
       - |
-        until curl -s -u elastic:@123qwe http://elasticsearch:9200/_cluster/health | grep -qE '"status":"(green|yellow)"'; do sleep 3; done
-        curl -s -X POST -u elastic:@123qwe -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/kibana_system/_password -d '{"password":"@123qwe"}'
-        curl -s -X POST -u elastic:@123qwe -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/admin -d '{"password":"@123qwe","roles":["superuser"]}'
+        until curl -s -u <username nhap vao day>:<pass nhap vao day> http://elasticsearch:9200/_cluster/health | grep -qE '"status":"(green|yellow)"'; do sleep 3; done
+        curl -s -X POST -u <username nhap vao day>:<pass nhap vao day>e -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/kibana_system/_password -d '{"password":"nhappassvaoday"}'
+        curl -s -X POST -u <username nhap vao day>:<pass nhap vao day> -H "Content-Type: application/json" http://elasticsearch:9200/_security/user/admin -d '{"password":"nhappassvaoday","roles":["superuser"]}'
         echo "SETUP XONG"
     networks:
       - socnet
@@ -57,11 +57,11 @@ services:
       - setup
     environment:
       - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
-      - ELASTICSEARCH_USERNAME=kibana_system
+      - ELASTICSEARCH_USERNAME=<username nhap vao day>
       - ELASTICSEARCH_PASSWORD=<pass nhap vao day>
-      - XPACK_SECURITY_ENCRYPTIONKEY=aaaaaaaaaaaaaaa
-      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=bbbbbbbbbbbb
-      - XPACK_REPORTING_ENCRYPTIONKEY=ccccccccccccccc
+      - XPACK_SECURITY_ENCRYPTIONKEY=aaaaaaaaaadsggfs
+      - XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY=bbbssdfdsf
+      - XPACK_REPORTING_ENCRYPTIONKEY=ccccfdsgafsagf
     ports:
       - "5601:5601"
     restart: unless-stopped
