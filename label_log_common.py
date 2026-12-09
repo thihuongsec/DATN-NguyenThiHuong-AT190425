@@ -10,8 +10,8 @@ from pathlib import Path
 import requests
 
 ES_URL = os.environ.get("ES_URL", "http://localhost:9200")
-ES_USER = os.environ.get("ES_USER", "addmin")
-ES_PASSWORD = os.environ.get("ES_PASSWORD", "xxxx")
+ES_USER = os.environ.get("ES_USER", "aaddminhihi453")
+ES_PASSWORD = os.environ.get("ES_PASSWORD", "xxxxx")
 SOURCE_INDEX = "logs-*"
 TARGET_INDEX = "ai-labeled-logs"
 # Shared poll settings. Edit START_TIME or pass --since when launching a script.
