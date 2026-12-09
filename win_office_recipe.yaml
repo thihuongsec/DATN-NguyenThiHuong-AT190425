@@ -4,5 +4,5 @@ description: "Kịch bản Goose giả lập công việc văn phòng bình thư
 instructions: |
 	Thực hiện các tác vụ quản trị văn phòng sau:
 	1. Kiểm tra danh sách tiến trình đang chạy: Get-Process | Select-Object -First 5
-	2. Gửi yêu cầu HTTP hợp lệ tới máy chủ Web: Invoke-WebRequest -Uri "http://192.168.222.131/" -UseBasicParsing
+	2. Gửi yêu cầu HTTP hợp lệ tới máy chủ Web: Invoke-WebRequest -Uri "http://192.168.xxx.xxx/" -UseBasicParsing
 	3. Kiểm tra danh sách dịch vụ Windows: Get-Service | Where-Object {$\_.Status -eq 'Running'} | Select-Object -First 5
